@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICDM Executive AI Workshop — Reference &amp; Handout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1E2761;
+    --navy-deep:#151C4A;
+    --navy-tint:#EEF1FB;
+    --ice:#CADCFC;
+    --gold:#B8874A;
+    --gold-soft:#F3E7D4;
+    --white:#FFFFFF;
+    --ink:#1B2036;
+    --muted:#5B6478;
+    --line:#E3E6F0;
+    --red:#B0453B;
+    --red-tint:#FBECEA;
+    --maxw:1180px;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{
+    font-family:'Lora',serif;
+    color:var(--navy);
+    margin:0 0 0.4em 0;
+    line-height:1.2;
+  }
+  a{color:inherit;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:0.6em;
+    display:block;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 1.6rem;}
+  p{margin:0 0 1em 0;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:var(--maxw); margin:0 auto; padding:0.7rem 1.6rem;
+    display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  }
+  .brand{
+    font-family:'Lora',serif; font-weight:700; font-size:1.02rem; color:var(--navy);
+    display:flex; align-items:baseline; gap:0.5rem;
+  }
+  .brand small{font-family:'Inter',sans-serif; font-weight:500; font-size:0.68rem; color:var(--muted); letter-spacing:0.03em;}
+  .clock-badge{
+    font-family:'IBM Plex Mono',monospace; font-size:0.75rem; font-weight:600;
+    background:var(--navy); color:var(--white); padding:0.35rem 0.7rem; border-radius:20px;
+    white-space:nowrap;
+  }
+  #navToggle{
+    display:none; background:none; border:1px solid var(--line); border-radius:8px;
+    width:38px; height:38px; cursor:pointer; color:var(--navy);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--white);
+    padding:4.2rem 0 3.4rem 0;
+    position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; top:-120px; right:-100px; width:420px; height:420px;
+    border-radius:50%; background:rgba(255,255,255,0.05);
+  }
+  .hero::after{
+    content:""; position:absolute; bottom:-160px; left:-80px; width:320px; height:320px;
+    border-radius:50%; background:rgba(184,135,74,0.10);
+  }
+  .hero-inner{position:relative; z-index:2;}
+  .hero .eyebrow{color:var(--gold);}
+  .hero h1{color:var(--white); font-size:clamp(2.1rem, 4.2vw, 3.1rem); max-width:14ch;}
+  .hero p.lead{color:var(--ice); font-size:1.08rem; max-width:56ch; margin-top:0.8rem;}
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:0.7rem; margin-top:1.8rem;
+  }
+  .meta-chip{
+    font-family:'IBM Plex Mono',monospace; font-size:0.78rem; font-weight:500;
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18);
+    color:var(--ice); padding:0.45rem 0.85rem; border-radius:20px;
+  }
+
+  /* ---------- Layout: rail + content ---------- */
+  .layout{
+    display:grid; grid-template-columns:230px 1fr; gap:2.6rem;
+    max-width:var(--maxw); margin:0 auto; padding:2.6rem 1.6rem 5rem 1.6rem;
+    align-items:start;
+  }
+  .rail{
+    position:sticky; top:70px;
+    border-left:2px solid var(--line);
+    padding-left:1.1rem;
+  }
+  .rail-title{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.1em; color:var(--muted); text-transform:uppercase; margin-bottom:0.9rem;}
+  .rail a{
+    display:block; text-decoration:none; font-size:0.85rem; color:var(--muted);
+    padding:0.5rem 0; border-bottom:1px solid transparent; transition:color 0.15s;
+  }
+  .rail a .t{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; color:var(--gold); display:block;}
+  .rail a:hover, .rail a.active{color:var(--navy); font-weight:600;}
+  .rail a.active .t{color:var(--navy);}
+
+  .content section{scroll-margin-top:80px; margin-bottom:4.4rem;}
+  .section-head{display:flex; align-items:flex-start; gap:1rem; margin-bottom:1.6rem;}
+  .section-num{
+    font-family:'Lora',serif; font-weight:700; font-size:1.6rem; color:var(--gold);
+    flex-shrink:0; line-height:1;
+  }
+  .section-head-text h2{font-size:1.7rem; margin-bottom:0.25rem;}
+  .section-head-text .sub{color:var(--muted); font-size:0.95rem;}
+
+  /* ---------- Stat cards ---------- */
+  .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.2rem 0;}
+  .stat-card{
+    background:var(--navy-tint); border-radius:var(--radius); padding:1.3rem 1.1rem;
+  }
+  .stat-card .num{font-family:'Lora',serif; font-weight:700; font-size:2.1rem; color:var(--navy);}
+  .stat-card .lbl{font-size:0.83rem; color:var(--muted); margin-top:0.3rem;}
+
+  .callout{
+    background:var(--navy); color:var(--white); border-radius:var(--radius);
+    padding:1.2rem 1.4rem; font-size:0.95rem; margin:1.2rem 0;
+  }
+  .callout.gold{background:var(--gold-soft); color:var(--navy);}
+  .callout strong{color:var(--gold);}
+  .callout.gold strong{color:var(--navy);}
+
+  .stack-row{display:flex; align-items:flex-start; gap:0.9rem; margin-bottom:1.1rem;}
+  .ic{
+    flex-shrink:0; width:2.6rem; height:2.6rem; border-radius:50%;
+    background:var(--navy-tint); display:flex; align-items:center; justify-content:center;
+    font-family:'Lora',serif; font-weight:700; color:var(--navy); font-size:1.05rem;
+  }
+  .stack-row .txt h4{font-size:1rem; margin-bottom:0.15rem;}
+  .stack-row .txt p{font-size:0.9rem; color:var(--muted); margin:0;}
+
+  /* ---------- Prompt cards ---------- */
+  .prompt-card{
+    background:var(--ink); background:#161B34; color:var(--ice);
+    border-radius:var(--radius); padding:1.1rem 1.3rem; margin:0.9rem 0;
+    font-family:'IBM Plex Mono',monospace; font-size:0.88rem; line-height:1.6;
+  }
+  .prompt-card .plabel{
+    display:block; color:var(--gold); font-size:0.68rem; letter-spacing:0.08em;
+    text-transform:uppercase; margin-bottom:0.5rem; font-weight:600;
+  }
+  .prompt-pair{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  .prompt-card.weak{background:#3A1F1E;}
+  .prompt-card.weak .plabel{color:#E39089;}
+
+  /* ---------- Grids ---------- */
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  .card{
+    border:1px solid var(--line); border-radius:var(--radius); padding:1.3rem;
+    background:var(--white);
+  }
+  .card h4{font-size:1rem; margin-bottom:0.4rem;}
+  .card p{font-size:0.87rem; color:var(--muted); margin:0;}
+
+  /* ---------- Compare columns (US/China/DBS) ---------- */
+  .compare-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.2rem 0;}
+  .compare-card{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);}
+  .compare-head{padding:0.9rem 1.1rem; font-family:'Lora',serif; font-weight:700; font-size:1rem;}
+  .compare-body{padding:1.1rem; font-size:0.86rem; color:var(--muted); background:var(--white);}
+  .compare-body .verdict{font-family:'Inter',sans-serif; font-weight:700; color:var(--navy); font-size:0.9rem; display:block; margin-bottom:0.5rem;}
+  .compare-card.us .compare-head{background:var(--red-tint); color:var(--red);}
+  .compare-card.cn .compare-head{background:var(--navy-tint); color:var(--navy);}
+  .compare-card.sg .compare-head{background:var(--gold-soft); color:var(--navy);}
+
+  /* ---------- Framework chips ---------- */
+  .fw-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:0.8rem; margin:1.2rem 0;}
+  .fw-chip{
+    border:1px solid var(--line); border-radius:12px; padding:0.9rem;
+    text-align:center;
+  }
+  .fw-chip .fwname{font-family:'Lora',serif; font-weight:700; color:var(--navy); font-size:0.92rem; display:block; margin-bottom:0.3rem;}
+  .fw-chip p{font-size:0.76rem; color:var(--muted); margin:0;}
+
+  /* ---------- Checklist ---------- */
+  .checklist{list-style:none; margin:0; padding:0;}
+  .checklist li{
+    display:flex; gap:0.7rem; padding:0.7rem 0; border-bottom:1px solid var(--line); font-size:0.92rem;
+  }
+  .checklist li::before{
+    content:"✓"; color:var(--gold); font-weight:700; flex-shrink:0;
+  }
+
+  /* ---------- Chain steps ---------- */
+  .chain-step{display:flex; gap:1rem; margin-bottom:1rem; align-items:flex-start;}
+  .chain-badge{
+    flex-shrink:0; background:var(--navy); color:var(--white); font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem; font-weight:600; padding:0.3rem 0.6rem; border-radius:6px; white-space:nowrap;
+  }
+  .chain-line{border-left:2px dashed var(--line); margin-left:1.05rem; height:1rem;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--navy-deep); color:var(--ice); padding:2.6rem 0; margin-top:2rem;
+  }
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;}
+  footer p{margin:0; font-size:0.82rem; color:#8C97C9;}
+
+  /* ---------- Focus states ---------- */
+  a:focus-visible, button:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .layout{grid-template-columns:1fr; padding-top:1.4rem;}
+    .rail{
+      position:fixed; top:0; left:0; right:0; bottom:0; background:var(--white);
+      padding:5.5rem 1.6rem 2rem 1.6rem; overflow-y:auto; z-index:60;
+      border-left:none; transform:translateX(-100%); transition:transform 0.25s ease;
+    }
+    .rail.open{transform:translateX(0);}
+    #navToggle{display:block;}
+    .stat-grid, .grid-3, .compare-grid{grid-template-columns:1fr;}
+    .grid-2, .prompt-pair{grid-template-columns:1fr;}
+    .fw-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width: 560px){
+    .hero{padding:3rem 0 2.4rem 0;}
+    .section-head{flex-direction:column; gap:0.3rem;}
+    .fw-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">ICDM <small>EXECUTIVE AI WORKSHOP</small></div>
+    <div style="display:flex; align-items:center; gap:0.6rem;">
+      <span class="clock-badge">9:00 – 1:00</span>
+      <button id="navToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Reference &amp; Handout</span>
+    <h1>From AI Reality to Governance Practice</h1>
+    <p class="lead">A working reference for ICDM's half-day executive workshop on generative AI and Microsoft 365 Copilot — every stat, prompt, and framework used today, in one place to keep and reuse.</p>
+    <div class="hero-meta">
+      <span class="meta-chip">Facilitated by Rico Ho, CRN Solutions</span>
+      <span class="meta-chip">Instructor-led, no devices required</span>
+      <span class="meta-chip">9 sessions, one continuous thread</span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="rail" id="rail">
+    <span class="rail-title">On this page</span>
+    <a href="#s1"><span class="t">9:00</span>State of AI &amp; Impact to Work</a>
+    <a href="#s2"><span class="t">9:20</span>Best Practices for AI Adoption</a>
+    <a href="#s3"><span class="t">9:40</span>Understanding Copilot</a>
+    <a href="#s4"><span class="t">9:55</span>Prompt Craft &amp; Frameworks</a>
+    <a href="#s5"><span class="t">11:00</span>ICDM Use Cases</a>
+    <a href="#s6"><span class="t">11:40</span>Governance of AI</a>
+    <a href="#s7"><span class="t">12:00</span>Grounding via Notebooks</a>
+    <a href="#kb"><span class="t">Next</span>KB Sources &amp; Case Studies</a>
+    <a href="#s8"><span class="t">12:30</span>Closing</a>
+  </nav>
+
+  <main class="content">
+
+    <!-- SECTION 1 -->
+    <section id="s1">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <div class="section-head-text">
+          <h2>State of AI and Impact to Work</h2>
+          <p class="sub">A realistic, data-grounded picture before the hype takes over.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.05rem;">The Global Picture — WEF Future of Jobs Report 2026</h3>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="num">170M</div><div class="lbl">new roles created globally by 2030</div></div>
+        <div class="stat-card"><div class="num">92M</div><div class="lbl">existing roles displaced by 2030</div></div>
+        <div class="stat-card"><div class="num">59%</div><div class="lbl">of the global workforce needs reskilling within 4 years</div></div>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted);">The net gain of 78 million jobs sounds reassuring, until you realise those are rarely the same people. 40% of skills required in jobs will change by 2030.</p>
+
+      <h3 style="font-size:1.05rem; margin-top:2rem;">The Malaysia Picture</h3>
+      <div class="stack-row"><div class="ic">45%</div><div class="txt"><h4>Medium-to-high AI exposure</h4><p>of Malaysian workers, clerical, urban and younger workers most affected (World Bank)</p></div></div>
+      <div class="stack-row"><div class="ic">697K</div><div class="txt"><h4>Jobs potentially affected</h4><p>by AI, digitalisation and the green economy within 3–5 years without upskilling (TalentCorp)</p></div></div>
+      <div class="stack-row"><div class="ic">42.8K</div><div class="txt"><h4>Job losses, Jan–Jun 2026</h4><p>over 40% linked to closures and downsizing, not primarily AI (Socso)</p></div></div>
+      <div class="callout">Labour demand remains strong: <strong>605,168 vacancies</strong> on MYFutureJobs vs only <strong>188,062</strong> active job seekers over the same period. A skills mismatch, not a jobs shortage.</div>
+
+      <h3 style="font-size:1.05rem; margin-top:2rem;">The Adoption Gap</h3>
+      <div class="grid-2">
+        <div class="card">
+          <h4 style="color:var(--navy);">Employees are moving fast</h4>
+          <p><strong style="color:var(--navy); font-family:'Lora',serif; font-size:1.1rem;">78%</strong> of Malaysian knowledge workers use AI weekly, 20 points above global average</p>
+          <p><strong style="color:var(--navy); font-family:'Lora',serif; font-size:1.1rem;">24%</strong> classed as Frontier Professionals, vs 16% globally</p>
+        </div>
+        <div class="card" style="background:var(--navy); border-color:var(--navy);">
+          <h4 style="color:var(--gold);">Leadership is lagging</h4>
+          <p style="color:var(--ice);"><strong style="color:var(--white); font-family:'Lora',serif; font-size:1.1rem;">19%</strong> of managers have personally used GenAI for their own work</p>
+          <p style="color:var(--ice);"><strong style="color:var(--white); font-family:'Lora',serif; font-size:1.1rem;">61%</strong> of AI users didn't tell their manager they were using it</p>
+        </div>
+      </div>
+      <div class="callout gold" style="font-family:'Lora',serif; font-style:italic; font-size:1.02rem;">Malaysia isn't behind on AI. It's ahead on usage and behind on governance and communication. That gap is exactly what today closes.</div>
+
+      <h3 style="font-size:1.05rem; margin-top:2rem;">Live Demo — CG Report to Infographic (Google NotebookLM)</h3>
+      <div class="prompt-card">
+        <span class="plabel">Steering prompt</span>
+        "Focus on MCCG practices marked as departed from and the stated reasons."
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted);">A real CG Report is uploaded live and turned into an infographic in real time, then a pre-generated Video Overview is played as a second artifact. This is a capability demo — everything for the rest of the day runs on Microsoft 365 Copilot, the tool ICDM already has.</p>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section id="s2">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <div class="section-head-text">
+          <h2>Best Practices for AI Adoption</h2>
+          <p class="sub">Grounded in Microsoft's own published adoption guidance, not abstract values.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card"><h4>Communicate before you deploy</h4><p>Brief people on what Copilot is and isn't for, before they open it</p></div>
+        <div class="card"><h4>Executive sponsorship, visibly</h4><p>A kickoff message tied to real business priorities, not an IT memo</p></div>
+        <div class="card"><h4>Data governance first</h4><p>Clean permissions before rollout, Copilot surfaces whatever mess exists</p></div>
+        <div class="card"><h4>Role-based use cases</h4><p>Real scenarios in the tools people already open daily</p></div>
+        <div class="card"><h4>Champions, not mandates</h4><p>Power users who model behaviour, adoption spreads horizontally</p></div>
+        <div class="card"><h4>Review habit from day one</h4><p>Copilot drafts, humans finalise, every time</p></div>
+      </div>
+
+      <div class="callout" style="margin-top:2rem;">
+        <strong>The critical stance:</strong> silence on what happens to freed-up capacity is itself a message. Staff assume the worst if leadership doesn't name it directly.
+      </div>
+      <div class="grid-2" style="margin-top:1rem;">
+        <div class="card" style="background:#3A1F1E; border:none; color:var(--ice);">
+          <h4 style="color:var(--white);">Redundancy</h4>
+          <p style="color:var(--ice);">Cut headcount to match new efficiency. Fast savings, destroys trust, kills future adoption.</p>
+        </div>
+        <div class="card" style="background:var(--gold-soft); border:none;">
+          <h4 style="color:var(--navy);">Redeployment</h4>
+          <p style="color:var(--navy);">Retrain people into higher value work. Slower payback, sustains trust and adoption.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.05rem; margin-top:2rem;">Three Reference Points, Presented as a Spectrum</h3>
+      <div class="compare-grid">
+        <div class="compare-card us">
+          <div class="compare-head">United States</div>
+          <div class="compare-body">
+            <span class="verdict">No legal protection</span>
+            Employment is at-will in nearly every state. Tens of thousands of jobs were cut in Q1 2026 alone with AI cited as a direct cause.
+          </div>
+        </div>
+        <div class="compare-card cn">
+          <div class="compare-head">China</div>
+          <div class="compare-body">
+            <span class="verdict">Legal prohibition, via the courts</span>
+            Hangzhou and Beijing courts ruled companies cannot terminate staff solely because AI took over their role — switching to AI is a business choice, not an unavoidable circumstance.
+          </div>
+        </div>
+        <div class="compare-card sg">
+          <div class="compare-head">Singapore, DBS Bank</div>
+          <div class="compare-body">
+            <span class="verdict">Voluntary strategic choice</span>
+            DBS halted hiring for automatable roles, retrained ~13,000 staff for AI and data work, and redeployed them into advisory roles. Permanent staff protected.
+          </div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:1.2rem;"><strong>ICDM's position:</strong> stated directly by leadership — confirmed before the workshop, not improvised in the room. Revisited at the Closing.</div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section id="s3">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <div class="section-head-text">
+          <h2>Understanding Copilot: The Moving Parts</h2>
+          <p class="sub">A mental map before we see any of this prompted.</p>
+        </div>
+      </div>
+      <div class="stack-row"><div class="ic">💬</div><div class="txt"><h4>Copilot Chat vs In-App Copilot</h4><p>A standalone assistant, versus AI embedded directly where the work happens: Word, Excel, PowerPoint, Outlook, Teams</p></div></div>
+      <div class="stack-row"><div class="ic">🧠</div><div class="txt"><h4>Work IQ</h4><p>Copilot automatically draws context from your emails, files, meetings and chats — this is what makes answers feel aware without attaching anything manually</p></div></div>
+      <div class="stack-row"><div class="ic">🤖</div><div class="txt"><h4>Agents</h4><p>Prebuilt agents vs custom ones built in Copilot Studio — think of an agent as Copilot with one specific, defined job. Prompt Coach is one such prebuilt agent</p></div></div>
+      <div class="stack-row"><div class="ic">📓</div><div class="txt"><h4>Notebooks</h4><p>A persistent, grounded workspace — flagged here conceptually, full demo later today</p></div></div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section id="s4">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <div class="section-head-text">
+          <h2>Prompt Craft, Thinking Frameworks &amp; Productivity</h2>
+          <p class="sub">Output quality is a direct function of input quality.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.05rem;">The Base Framework: Role, Context, Task, Format</h3>
+      <div class="prompt-pair">
+        <div class="prompt-card weak">
+          <span class="plabel">Weak prompt</span>
+          "Write an email about the AGM."
+        </div>
+        <div class="prompt-card">
+          <span class="plabel">Strong prompt</span>
+          "You are ICDM's membership team. Write a 150-word email to members reminding them of the AGM on 15 August, including RSVP instructions and the agenda link. Tone: professional, warm."
+        </div>
+      </div>
+
+      <div class="prompt-card"><span class="plabel">Demo — board paper summary</span>"You are preparing a board briefing. Summarise this document into three bullet points covering key risks, in plain English, for a non-technical director audience."</div>
+      <div class="prompt-card"><span class="plabel">Demo — PowerPoint outline</span>"You are a governance trainer. Create a five-slide outline introducing MCCG 2021 to new board members, one key idea per slide, plain language."</div>
+
+      <h3 style="font-size:1.05rem; margin-top:2.2rem;">Asking Better Questions: Thinking Frameworks</h3>
+      <p style="font-size:0.9rem; color:var(--muted);">Naming a thinking framework inside the prompt gives Copilot a structuring principle, not just a topic — this is how experienced consultants already think, translated into prompt form.</p>
+      <div class="fw-grid">
+        <div class="fw-chip"><span class="fwname">MECE</span><p>No overlaps, no gaps</p></div>
+        <div class="fw-chip"><span class="fwname">Issue Tree</span><p>Hypothesis-driven diagnosis</p></div>
+        <div class="fw-chip"><span class="fwname">Systems Thinking</span><p>Feedback loops that compound</p></div>
+        <div class="fw-chip"><span class="fwname">First Principles</span><p>Rebuild from what's required</p></div>
+        <div class="fw-chip"><span class="fwname">SWOT</span><p>A classic structuring lens</p></div>
+      </div>
+      <div class="prompt-card"><span class="plabel">MECE, applied</span>"Break down ICDM's member enquiry types into MECE categories, so every enquiry maps to exactly one category with no overlaps and no gaps."</div>
+      <div class="prompt-card"><span class="plabel">Issue Tree, applied</span>"Build an issue tree for why CPD completion rates dropped this quarter. Structure it top-down from the central question to testable sub-hypotheses."</div>
+      <div class="prompt-card"><span class="plabel">Systems Thinking, applied</span>"Map the feedback loops between member engagement, CPD completion, and renewal rates. Identify where a small change today could compound over the next two years."</div>
+      <div class="prompt-card"><span class="plabel">First Principles, applied</span>"Set aside how director sourcing currently works. From first principles, what does matching a candidate to a board vacancy actually require."</div>
+      <div class="prompt-card"><span class="plabel">SWOT, applied</span>"Run a SWOT analysis on ICDM's Board Development and Evaluation Exercise service, considering emerging private-sector governance consultancies as context."</div>
+
+      <h3 style="font-size:1.05rem; margin-top:2.2rem;">Live Demo — The Prompt Coach Agent</h3>
+      <p style="font-size:0.9rem; color:var(--muted);">A ready-made agent built by Microsoft, free with any Copilot Chat or Microsoft 365 Copilot licence. Found under Agents in the M365 app.</p>
+      <div class="prompt-card weak"><span class="plabel">Starting prompt, deliberately vague</span>"Help me with the AGM."</div>
+      <div class="callout gold">Prompt Coach asks clarifying questions covering <strong>Goal, Context, Source, and Expectations</strong>, then rebuilds the prompt. This is the tool to lean on after today — no framework needs memorising.</div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section id="s5">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <div class="section-head-text">
+          <h2>ICDM Use Cases</h2>
+          <p class="sub">Two end-to-end chains, not isolated prompts.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.05rem;">Cluster 1 — Governance Operations</h3>
+      <div class="chain-step"><span class="chain-badge">STEP 1 · SOURCING</span></div>
+      <div class="prompt-card">"Review these three candidate profiles against this board vacancy requirement. Rank them and explain the rationale for each ranking in two sentences."</div>
+      <div class="chain-line"></div>
+      <div class="chain-step"><span class="chain-badge">STEP 2 · REPORTING</span></div>
+      <div class="prompt-card">"Summarise this board evaluation questionnaire data into a stakeholder-ready report, grouped by governance theme."</div>
+
+      <h3 style="font-size:1.05rem; margin-top:2.2rem;">Cluster 2 — Member Engagement</h3>
+      <div class="chain-step"><span class="chain-badge">STEP 1 · ENQUIRY</span></div>
+      <div class="prompt-card">"Draft a reply to this member enquiry about CPD point requirements, referencing our published CPD policy, tone: helpful and concise."</div>
+      <div class="chain-line"></div>
+      <div class="chain-step"><span class="chain-badge">STEP 2 · FOLLOW-UP</span></div>
+      <div class="prompt-card">"Summarise this event meeting transcript into key decisions and follow-up actions, grouped by owner."</div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section id="s6">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <div class="section-head-text">
+          <h2>Governance of AI</h2>
+          <p class="sub">AI oversight as an emerging board competency, through the MCCG lens.</p>
+        </div>
+      </div>
+      <ul class="checklist">
+        <li>Risk and technology oversight, framed as an explicit board responsibility under MCCG, not a delegated IT matter</li>
+        <li>What directors should be asking management about AI adoption in their own organisations</li>
+        <li>Data confidentiality and access controls, especially relevant given ICDM's own governance standard-setting role</li>
+      </ul>
+      <div class="callout" style="margin-top:1.2rem;">This segment doubles as a preview of a future ICDM director programme module.</div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section id="s7">
+      <div class="section-head">
+        <span class="section-num">07</span>
+        <div class="section-head-text">
+          <h2>Grounding via Copilot Notebooks</h2>
+          <p class="sub">Why grounded answers differ from general answers.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card" style="background:var(--red-tint); border-color:var(--red-tint);">
+          <h4 style="color:var(--red);">Ungrounded</h4>
+          <p style="color:var(--muted); font-size:0.82rem; margin-bottom:0.6rem;">Copilot Chat, no document attached</p>
+          <div class="prompt-card" style="margin:0;">"What is the tenure limit for independent directors under MCCG 2021?"</div>
+        </div>
+        <div class="card" style="background:var(--gold-soft); border-color:var(--gold-soft);">
+          <h4 style="color:var(--navy);">Grounded</h4>
+          <p style="color:var(--muted); font-size:0.82rem; margin-bottom:0.6rem;">Inside a Notebook, MCCG 2021 PDF attached as a source</p>
+          <div class="prompt-card" style="margin:0;">"What is the tenure limit for independent directors under MCCG 2021? Cite the specific practice number."</div>
+        </div>
+      </div>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:1rem;">A second grounded question to reinforce: <em>"What percentage of women directors is required on the board under MCCG 2021?"</em></p>
+    </section>
+
+    <!-- KB SOURCES SECTION -->
+    <section id="kb">
+      <div class="section-head">
+        <span class="section-num">→</span>
+        <div class="section-head-text">
+          <h2>Knowledge Base Sources &amp; Case Studies</h2>
+          <p class="sub">Beyond today's demo — what feeds the fuller governance knowledge agent.</p>
+        </div>
+      </div>
+      <p style="font-size:0.9rem; color:var(--muted);">Today's Notebooks demo used a single document, MCCG 2021, to keep the concept simple. A production governance agent would draw on the following sources, each refreshed on its own schedule since regulations and listing requirements change periodically.</p>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <div class="card">
+          <h4>MCCG 2021</h4>
+          <p>Malaysian Code on Corporate Governance, the core reference used today.</p>
+          <p style="margin-top:0.5rem;"><a href="https://www.sc.com.my" target="_blank" rel="noopener" style="color:var(--gold); font-weight:600; text-decoration:none;">sc.com.my ↗</a> — Securities Commission Malaysia, Regulation &gt; Corporate Governance</p>
+        </div>
+        <div class="card">
+          <h4>Companies Act 2016</h4>
+          <p>Full consolidated text, directors' duties and statutory obligations.</p>
+          <p style="margin-top:0.5rem;"><a href="https://www.ssm.com.my" target="_blank" rel="noopener" style="color:var(--gold); font-weight:600; text-decoration:none;">ssm.com.my ↗</a> — Companies Commission of Malaysia, also hosts practice notes and guidelines</p>
+        </div>
+        <div class="card">
+          <h4>Bursa Malaysia Listing Requirements</h4>
+          <p>Main Market and ACE Market LR, Chapter 15 (Corporate Governance) and disclosure chapters.</p>
+          <p style="margin-top:0.5rem;"><a href="https://www.bursamalaysia.com" target="_blank" rel="noopener" style="color:var(--gold); font-weight:600; text-decoration:none;">bursamalaysia.com ↗</a> — Regulation &gt; Listing Requirements</p>
+        </div>
+        <div class="card">
+          <h4>ICDM Pulse</h4>
+          <p>ICDM's own summaries and practice guides, the most directly reusable source since it's already the organisation's IP.</p>
+          <p style="margin-top:0.5rem;"><a href="https://pulse.icdm.com.my" target="_blank" rel="noopener" style="color:var(--gold); font-weight:600; text-decoration:none;">pulse.icdm.com.my ↗</a> — check first before pulling from regulators</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.05rem; margin-top:2rem;">Case Studies for the Agent to Reason Over</h3>
+      <ul class="checklist">
+        <li>MCCG practice departures across a sample of CG Reports, the same pattern demoed in Session 1's NotebookLM infographic</li>
+        <li>Industrial Court precedents on directors' duties and wrongful termination, via CLJ Law or LexisNexis Malaysia if a subscription is available, indexed by topic rather than raw chronology</li>
+        <li>SC Corporate Governance Monitor reports, useful for "how common is this practice" adoption-rate questions, not just "what is the rule"</li>
+      </ul>
+
+      <div class="callout" style="margin-top:1.2rem;"><strong>Refresh discipline:</strong> the Companies Act and Bursa LR are amended periodically. Whichever source grounds the agent should be re-pulled on a schedule, not treated as static, otherwise the agent risks the exact kind of outdated answer this workshop's grounding demo was designed to expose.</div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section id="s8">
+      <div class="section-head">
+        <span class="section-num">08</span>
+        <div class="section-head-text">
+          <h2>Closing</h2>
+          <p class="sub">Bringing the day full circle.</p>
+        </div>
+      </div>
+      <div class="callout gold" style="font-family:'Lora',serif; font-style:italic; font-size:1.05rem;">"Remember what we said earlier about redeployment versus redundancy — here's where that leaves us."</div>
+      <ul class="checklist">
+        <li>Today was one exposure, not the finish line — ongoing practice builds real fluency</li>
+        <li>Where this leads for ICDM as an organisation, and for Malaysian boards generally</li>
+        <li>Call to action: what ICDM can do in the next 30 days to build on today</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>ICDM Executive AI Workshop — Reference &amp; Handout</p>
+    <p>Prepared by Rico Ho, CRN Solutions Sdn Bhd</p>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const rail = document.getElementById('rail');
+  toggle.addEventListener('click', () => rail.classList.toggle('open'));
+  rail.querySelectorAll('a').forEach(a => a.addEventListener('click', () => rail.classList.remove('open')));
+
+  const links = Array.from(document.querySelectorAll('.rail a'));
+  const sections = links.map(l => document.querySelector(l.getAttribute('href')));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const idx = sections.indexOf(entry.target);
+      if (entry.isIntersecting && idx !== -1) {
+        links.forEach(l => l.classList.remove('active'));
+        links[idx].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => s && obs.observe(s));
+</script>
+
+</body>
+</html>
